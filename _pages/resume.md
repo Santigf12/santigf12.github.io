@@ -8,11 +8,14 @@ classes: wide
 
 ## Skills
 
-- **Programming Languages**: Proficient in Python, C/C++, SQL, Java, JavaScript, and React.
-- **Version Control**: Experienced with GitHub for source code management and collaboration.
-- **Containerization**: Expertise in Docker for containerizing applications and managing deployments.
-- **Data Management**: Proficient in data compilation, management, and SQL database design.
-- **System Administration**: Skilled in system administration and automation using Ansible.
+- **Programming Languages**: JavaScript, TypeScript, Python, SQL, C/C++, Java
+- **Frontend & Backend Development**: React Redux, HTML, CSS, Node.js, Express, Django, Flask
+- **Version Control**: Git (GitHub, GitLab, Gitea, Google Cloud Repositories)
+- **Cloud & DevOps**: Docker, Google Cloud (GCP), AWS (EC2, S3, Lambda)
+- **CI/CD & Automation**: Ansible, Woodpecker CI, GitHub Actions, Cloud Build
+- **Databases**: MySQL, Redis
+- **System Administration**: Linux (Fedora, Ubuntu), Shell Scripting
+- **Networking & Security**: Traefik, Nginx, Tailscale
 
 ## Education
 
@@ -21,14 +24,16 @@ Schulich School of Engineering, University of Calgary, Calgary, AB
 
 ## Experience
 
-**Research Assistant**
+**Software Engineer Intern**
 _I2Sense Laboratory; University of Calgary September 2023 – Present, Calgary, AB_
 
-- Engineered and administered React Redux applications, integrating Express or Flask backends, to facilitate survey collection and streamline research operations.
-- Implemented containerization of web applications utilizing Docker for both native Docker environments and Google Cloud Run, optimizing production deployments.
-- Leveraged Google Cloud Functions, written in Python, to ensure efficient communication between Docker containers and SQL servers, enhancing system interoperability.
-- Designed and managed SQL schema architectures tailored for research management, enabling effective data storage with a focus on hierarchical organization.
-- Developed Ansible playbooks for the automated deployment of web dockers to servers, employing Traefik as a reverse proxy alongside DNS TLS certification, and utilized Portainer for Docker management.
+- Compiled and optimized the Linux kernel for a custom All Winner F1C200s hardware board using Buildroot, enhancing system stability and optimizing the kernel for the research use case.
+- Created automated scripts to facilitate deployments via Google Artifact Registry; ensured superior reliability, reducing downtime by 50% during upgrades and maintenance windows.
+- Implemented Docker-based containerization strategies to optimize performance for web applications built on React and Express frameworks, reducing costs by 10%.
+- Facilitated real-time research data insights and reporting for six team members by implementing web analytics and PDF report generation using Django.
+- Authored SQL schema architectures for research data management, emphasizing hierarchical organization and seamless data integration, reducing system technical debt.
+- Streamlined deployment of web applications using Ansible in conjunction with Portainer, leveraging Traefik for reverse proxy management and TLS certification, reducing server deployment time.
+- Managed a Unix Ubuntu server for Docker web services with Portainer, providing non-technical team members with clear documentation and training, simplifying system monitoring
 - Spearheaded the deployment and management of a Unix Ubuntu server dedicated to hosting Docker web servers, ensuring robust and reliable service availability.
 - Collaborated within a team of researchers using GIT, maintaining effective communication and project management with Git best practices, leading to improved team efficiency and cleaner code development.
 

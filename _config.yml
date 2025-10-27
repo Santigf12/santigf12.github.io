@@ -60,7 +60,7 @@ plugins:
 
 author:
   name   : "Santiago Fuentes"
-  bio    : "I'm a Software Engineering student at the University of Calgary with a strong foundation in programming, full stack and system administration. Interested in Software Engineer Co-op opportunities for Fall 2024."
+  bio    : "I'm a Software Engineering student at the University of Calgary with a strong foundation in programming, full stack and system administration."
   links:
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
@@ -70,10 +70,10 @@ author:
       url: "https://www.linkedin.com/in/santiago-f-b50079219/"
     - label: "Email"
       icon: "fas fa-fw fa-envelope-square"
-      url: "mailto: fuentes.santiago@outlook.com"
+      url: "mailto:jobs@fuentes.it.com"
     - label: "School"
       icon: "fas fa-building-columns"
-      url: "mailto: santiago.fuentes@ucalgary.ca"
+      url: "mailto:santiago.fuentes@ucalgary.ca"
 
 footer:
   links:
@@ -85,10 +85,10 @@ footer:
       url: "https://www.linkedin.com/in/santiago-f-b50079219/"
     - label: "Email"
       icon: "fas fa-fw fa-envelope-square"
-      url: "mailto: fuentes.santiago@outlook.com"
+      url: "mailto:jobs@fuentes.it.com"
     - label: "School"
       icon: "fas fa-building-columns"
-      url: "mailto: santiago.fuentes@ucalgary.ca"
+      url: "mailto:santiago.fuentes@ucalgary.ca"
 
 
 defaults:

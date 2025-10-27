@@ -4,6 +4,9 @@ layout: collection
 permalink: /projects/
 collection: projects
 author_profile: true
+entries_layout: list   # or "grid"
+sort_by: date
+sort_order: reverse
 ---
 
-Welcome to my projects section. Here you can view all my work.
+Please checkout all the projects I have done over the years…
