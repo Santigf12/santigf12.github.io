@@ -1,9 +1,14 @@
-import type { CollectionEntry } from "astro:content"
-import { createEffect, createSignal, For, onMount } from "solid-js"
-import Fuse from "fuse.js"
 import ArrowCard from "@components/ArrowCard"
-import { cn } from "@lib/utils"
 import SearchBar from "@components/SearchBar"
+import { cn } from "@lib/utils"
+import type { CollectionEntry } from "astro:content"
+import Fuse from "fuse.js"
+import {
+  createMemo,
+  createSignal,
+  For,
+  onSettled,
+} from "solid-js"
 
 type Props = {
   entry_name: string
@@ -16,32 +21,37 @@ export default function SearchCollection({ entry_name, data, tags }: Props) {
 
   const [query, setQuery] = createSignal("");
   const [filter, setFilter] = createSignal(new Set<string>())
-  const [collection, setCollection] = createSignal<CollectionEntry<'blog'>[]>([])
   const [descending, setDescending] = createSignal(false);
 
   const fuse = new Fuse(coerced, {
-    keys: ["slug", "data.title", "data.summary", "data.tags"],
+    keys: ["id", "data.title", "data.summary", "data.tags"],
     includeMatches: true,
     minMatchCharLength: 2,
     threshold: 0.4,
   })
 
-  createEffect(() => {
-    const filtered = (query().length < 2
-      ? coerced
-      : fuse.search(query()).map((result) => result.item)
+  const collection = createMemo(() => {
+  const searchQuery = query()
+  const selectedTags = filter()
+
+  const filtered = (
+      searchQuery.length < 2
+        ? coerced
+        : fuse.search(searchQuery).map((result) => result.item)
     ).filter((entry) =>
-      Array.from(filter()).every((value) =>
-        entry.data.tags.some((tag: string) =>
-          tag.toLowerCase() === String(value).toLowerCase()
+      Array.from(selectedTags).every((value) =>
+        entry.data.tags.some(
+          (tag: string) =>
+            tag.toLowerCase() === value.toLowerCase()
         )
       )
-    );
-    setCollection(descending() ? filtered.toReversed() : filtered)
+    )
+
+    return descending() ? filtered.toReversed() : filtered
   })
 
   function toggleDescending() {
-    setDescending(!descending())
+    setDescending((previous) => !previous)
   }
 
   function toggleTag(tag: string) {
@@ -62,10 +72,15 @@ export default function SearchCollection({ entry_name, data, tags }: Props) {
     setQuery(target.value)
   }
 
-  onMount(() => {
-    const wrapper = document.getElementById("search-collection-wrapper");
+  onSettled(() => {
+    if (typeof document === "undefined") return
+
+    const wrapper = document.getElementById(
+      "search-collection-wrapper"
+    )
+
     if (wrapper) {
-      wrapper.style.minHeight = "unset";
+      wrapper.style.minHeight = "unset"
     }
   })
 

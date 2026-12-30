@@ -1,8 +1,8 @@
-import type { CollectionEntry } from "astro:content"
-import { createEffect, createSignal } from "solid-js"
-import Fuse from "fuse.js"
 import ArrowCard from "@components/ArrowCard"
 import SearchBar from "@components/SearchBar"
+import type { CollectionEntry } from "astro:content"
+import Fuse from "fuse.js"
+import { createMemo, createSignal } from "solid-js"
 
 type Props = {
   data: CollectionEntry<"blog">[]
@@ -10,21 +10,22 @@ type Props = {
 
 export default function Search({ data }: Props) {
   const [query, setQuery] = createSignal("")
-  const [results, setResults] = createSignal<CollectionEntry<"blog">[]>([])
 
   const fuse = new Fuse(data, {
-    keys: ["slug", "data.title", "data.summary", "data.tags"],
+    keys: ["id", "data.title", "data.summary", "data.tags"],
     includeMatches: true,
     minMatchCharLength: 2,
     threshold: 0.4,
   })
 
-  createEffect(() => {
-    if (query().length < 2) {
-      setResults([])
-    } else {
-      setResults(fuse.search(query()).map((result) => result.item))
+  const results = createMemo(() => {
+    const value = query()
+
+    if (value.length < 2) {
+      return []
     }
+
+    return fuse.search(value).map((result) => result.item)
   })
 
   const onSearchInput = (e: Event) => {

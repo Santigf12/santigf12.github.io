@@ -1,11 +1,18 @@
-import { defineConfig } from "astro/config"
 import mdx from "@astrojs/mdx"
 import sitemap from "@astrojs/sitemap"
-import tailwind from "@astrojs/tailwind"
 import solidJs from "@astrojs/solid-js"
+import tailwindcss from "@tailwindcss/vite"
+import { defineConfig } from "astro/config"
 
-// https://astro.build/config
 export default defineConfig({
-  site: "https://astro-sphere-demo.vercel.app",
-  integrations: [mdx(), sitemap(), solidJs(), tailwind({ applyBaseStyles: false })],
+  site: "https://www.fuentes.it.com",
+  output: "static",
+  integrations: [
+    mdx(),
+    sitemap(),
+    solidJs(),
+  ],
+  vite: {
+    plugins: [tailwindcss()],
+  },
 })

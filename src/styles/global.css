@@ -1,6 +1,48 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Atkinson", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-twinkle: twinkle 2s ease-in-out forwards;
+  --animate-meteor: meteor 3s ease-in-out forwards;
+
+  @keyframes twinkle {
+    0% {
+      opacity: 0;
+      transform: rotate(0deg);
+    }
+
+    50% {
+      opacity: 1;
+      transform: rotate(180deg);
+    }
+
+    100% {
+      opacity: 0;
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes meteor {
+    0% {
+      opacity: 0;
+      transform: translateY(200%);
+    }
+
+    50% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      transform: translateY(0);
+    }
+  }
+}
 
 :root {
   --copy-btn-margin: 10px;
@@ -29,7 +71,6 @@ html {
   color-scheme: light;
   background-color: white;
   font-family: "Atkinson", sans-serif;
-
 }
 
 html.dark {
@@ -94,7 +135,9 @@ article {
 .animate {
   opacity: 0;
   transform: translateY(50px);
-  transition: opacity 1s ease, transform 1s ease;
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
 }
 
 .animate.show {
@@ -123,14 +166,12 @@ article img {
   /* defined in tailwind.config */
 }
 
-
 /**
  * Meteors
  */
 
 #meteors .shower {
   @apply absolute inset-0 top-0;
-  ;
   @apply left-1/2 -translate-x-1/2;
   @apply w-screen aspect-square;
 }
@@ -139,7 +180,7 @@ article img {
   @apply animate-meteor;
   /* defined in tailwind.config */
   @apply absolute top-1/2 left-1/2 w-px h-[75vh];
-  @apply bg-gradient-to-b from-white to-transparent;
+  @apply bg-linear-to-b from-white to-transparent;
 }
 
 #meteors .shower.ur {
