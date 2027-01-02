@@ -4,7 +4,6 @@ import PageLayout from "@layouts/PageLayout.astro"
 import TopLayout from "@layouts/TopLayout.astro"
 import { render } from "astro:content"
 import BottomLayout from "@layouts/BottomLayout.astro"
-import { WORK } from "@consts"
 
 const collection = await getCollection("work")
 
@@ -29,10 +28,13 @@ function formatWorkDate(input: Date | string) {
 }
 ---
 
-<PageLayout title={WORK.TITLE} description={WORK.DESCRIPTION}>
+<PageLayout
+  title="Résumé"
+  description="My professional experience, education and technical skills."
+>
   <TopLayout>
     <div class="animate page-heading">
-      {WORK.TITLE}
+      Resume
     </div>
   </TopLayout>
   <BottomLayout>
